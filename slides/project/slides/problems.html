@@ -1,0 +1,16 @@
+<section id="problems">
+<div class="head">
+<p class="eyebrow">問題與改進 · 細節都在附錄</p>
+<h2>遇到的五個問題，和我們的處理</h2>
+</div>
+<table class="tbl" style="font-size:25px;">
+<tr><th style="width:40%;">問題</th><th style="width:60%;">改進</th></tr>
+<tr><td>論文只能用 pixel diffusion；在 SD 的 latent 上直接分解，color hybrid 完全失敗</td><td>把每個 prompt 的 x̂₀ 解碼回像素、在像素空間組合再編碼：<b>SD v1.4 也做得到</b>，代價是慢約 3.5 倍</td></tr>
+<tr><td>Gaussian 低通不是投影：頻帶之間最多 25% 串擾（單元測試發現）</td><td>改用 FFT 理想濾波：串擾歸零；但實際生成差別不大，還多了 ringing</td></tr>
+<tr><td>兩個文字 prompt 直接混，多半沒「藏」好：不是只剩遠景的顏色，就是近看也藏不住</td><td>先生成、再藏：單色背景參考圖＋輪廓遮罩，只鎖輪廓內亮度，近景挑形狀吻合的 prompt（骷髏 8 / 8；老虎改鎖彩色後成功；熊貓、兔子還沒成功）</td></tr>
+<tr><td>很吃 seed 和 prompt；三層 hybrid 的中間層出不來</td><td>換回論文的 DeepFloyd IF；σ 逐組掃描；三層仍未解決</td></tr>
+<tr><td>論文沒寫的實作細節：IF 會輸出 variance、CFG 的順序、dynamic thresholding 不是線性</td><td>只分解 ε；每個 prompt 先各做 CFG 再分解；thresholding 保留，接受線性只是近似</td></tr>
+</table>
+<p class="pg"></p>
+<aside>其他問題簡單帶過，細節在附錄。論文說只能用 pixel model，我們把 x̂₀ 解碼回像素再組合，讓 Stable Diffusion 也做得到，代價是慢 3.5 倍。高斯濾波有最多 25% 的串擾，換成理想濾波後歸零，但結果差不多。另外很吃 seed，三層 hybrid 的中間層也還出不來。最後一列是論文沒寫的實作細節：IF 會多輸出 variance，CFG 要每個 prompt 先各自做完再分解，這些都是我們自己試出來的。</aside>
+</section>

@@ -1,0 +1,17 @@
+# environments / caches
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.claude/
+
+# generated outputs: only the slide figures are kept
+outputs/*
+!outputs/figs/
+
+# third-party images we do not redistribute
+# (Rick Astley video frame, crops of the paper's Fig. 1) — supply your own
+data/rick_ref.png
+outputs/figs/rick_ref*.png
+outputs/figs/rick_masks.png
+outputs/figs/paper_fig1_*

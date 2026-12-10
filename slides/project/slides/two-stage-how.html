@@ -1,0 +1,39 @@
+<section id="two-stage-how">
+<div class="head">
+<p class="eyebrow">為什麼只鎖亮度、還要挑 prompt · 消融（同一張貓頭鷹參考圖、σ = 2、各 4 個 seed）</p>
+<h2>鎖什麼、配什麼 prompt，決定藏不藏得住</h2>
+</div>
+<div style="display:grid;grid-template-columns:200px repeat(3,412px);gap:48px;align-items:start;">
+<div class="stack" style="gap:14px;">
+<p class="pairlabel">參考圖</p>
+<div class="fig"><img src="/_blob/e0c3f59de10a564abc8dc1b1e24cf835" alt="IF 生成的貓頭鷹臉" style="width:200px;height:200px;object-fit:cover;"></div>
+</div>
+<div class="stack" style="gap:14px;">
+<p class="pairlabel">① 鎖彩色低頻＋「松樹林」</p>
+<div style="display:grid;grid-template-columns:200px 200px;gap:12px;">
+<div class="fig"><img src="/_blob/07192747dd8c3a2584cb4fc351f73d99" alt="近看：松針排成的貓頭鷹臉，眼睛清楚" style="width:200px;height:200px;object-fit:cover;"><p class="figcap"><b>近看</b></p></div>
+<div class="fig"><img src="/_blob/d5f0d6a710ba6c63ed6869ec751ccadb" alt="遠看：貓頭鷹" style="width:200px;height:200px;object-fit:cover;"><p class="figcap"><b>遠看</b></p></div>
+</div>
+<p style="font-size:24px;">近看也是貓頭鷹：遠景贏</p>
+</div>
+<div class="stack" style="gap:14px;">
+<p class="pairlabel">② 只鎖亮度＋「松樹林」</p>
+<div style="display:grid;grid-template-columns:200px 200px;gap:12px;">
+<div class="fig"><img src="/_blob/59e689051b64eb473556dee9f60a22dc" alt="近看：對稱的松樹林" style="width:200px;height:200px;object-fit:cover;"><p class="figcap"><b>近看</b></p></div>
+<div class="fig"><img src="/_blob/13525ff73f892d1b01ff3327e6d0fddc" alt="遠看：綠色的模糊對稱圖案，勉強像臉" style="width:200px;height:200px;object-fit:cover;"><p class="figcap"><b>遠看</b></p></div>
+</div>
+<p style="font-size:24px;">近看自然，但遠看太弱</p>
+</div>
+<div class="stack" style="gap:14px;">
+<p class="pairlabel">③ 只鎖亮度＋「雙拱石橋」</p>
+<div style="display:grid;grid-template-columns:200px 200px;gap:12px;">
+<div class="fig"><img src="/_blob/34e9b7d26ec4bd3b794d5d8f32aef88e" alt="近看：雙拱石橋" style="width:200px;height:200px;object-fit:cover;"><p class="figcap"><b>近看</b></p></div>
+<div class="fig"><img src="/_blob/3e1c259bf8caef5d37d80d20aea3f256" alt="遠看：貓頭鷹" style="width:200px;height:200px;object-fit:cover;"><p class="figcap"><b>遠看</b></p></div>
+</div>
+<p style="font-size:24px;"><b>兩邊都成立 ✓</b></p>
+</div>
+</div>
+<p class="statement" style="font-size:28px;">鎖低頻保證遠看一定對；只鎖亮度讓近景自己決定顏色；形狀吻合的 prompt 讓兩個成分不必打架。三個條件跟 Rick Roll 完全一樣。</p>
+<p class="pg"></p>
+<aside>這頁是同一張貓頭鷹參考圖的消融。第一種，把彩色低頻整個鎖住、近景還是原本的松樹林：遠看當然對，但近看也是一張貓頭鷹臉，因為眼睛的顏色和位置全被鎖死。第二種，只鎖亮度，顏色讓近景決定：近看變成自然的松樹林，但遠看只剩一個綠色、勉強像臉的圖案，因為松樹林的形狀跟貓頭鷹不合。第三種，只鎖亮度、再換一個形狀吻合的 prompt，雙拱石橋：兩邊都成立。結論是要藏得好需要三件事：低頻固定、只鎖必要的部分、近景的形狀本身就吻合。這正好是 Rick Roll 那三步。</aside>
+</section>

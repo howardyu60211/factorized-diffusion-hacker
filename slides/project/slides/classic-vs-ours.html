@@ -1,0 +1,15 @@
+<section id="classic-vs-ours">
+<div class="head">
+<p class="eyebrow">自己做 baseline · 同一個模型、同一個 Gaussian（σ = 16 px）</p>
+<h2>經典 hybrid vs. Factorized Diffusion</h2>
+</div>
+<div class="gallery">
+<div class="fig"><img src="/_blob/821aa03b10b1cfa932b655dfe4505611" alt="經典 hybrid 近看：盆栽後面有半透明、對不上的老虎色塊" style="width:380px;height:380px;object-fit:cover;"><p class="figcap"><b>經典 · 近看</b><br>盆栽 + 半透明的老虎鬼影</p></div>
+<div class="fig"><img src="/_blob/0e2080189ea0c78c0836d1e0635736fd" alt="經典 hybrid 遠看：模糊的老虎臉" style="width:380px;height:380px;object-fit:cover;"><p class="figcap"><b>經典 · 遠看</b><br>老虎</p></div>
+<div class="fig"><img src="/_blob/91ea0413009c73b9fa26225a0bbeb575" alt="Factorized 近看：層架上的盆栽，橘色牆面和粉紅盆子" style="width:380px;height:380px;object-fit:cover;"><p class="figcap"><b>Factorized · 近看</b><br>橘牆、粉紅盆子就是老虎的低頻</p></div>
+<div class="fig"><img src="/_blob/40646f7cfeba601352084d94b1316b48" alt="Factorized 遠看：清楚的老虎臉" style="width:380px;height:380px;object-fit:cover;"><p class="figcap"><b>Factorized · 遠看</b><br>老虎</p></div>
+</div>
+<p class="statement" style="font-size:30px;">經典做法：兩張圖各自生成再相加，對不上的地方就是鬼影。Factorized：模型邊生成邊把低頻「解釋」成場景的一部分。</p>
+<p class="pg"></p>
+<aside>論文的人類實驗是跟 Oliva 2006 的經典 hybrid 比。我們自己重做這個 baseline：用同一個 Stable Diffusion 各生成一張老虎、一張盆栽，再用一模一樣的 Gaussian 取老虎的低頻加盆栽的高頻。遠看兩邊都是老虎，差別在近看：經典版盆栽後面有一團對不上的半透明老虎；我們的版本裡，老虎的橘色變成牆的顏色、嘴巴的粉紅變成一個盆子，低頻被場景「解釋」掉了。這就是論文說品質勝率 79% 的原因。</aside>
+</section>

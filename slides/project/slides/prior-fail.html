@@ -1,0 +1,21 @@
+<section id="prior-fail">
+<div class="head">
+<p class="eyebrow">背景</p>
+<h2>做 hybrid image，以前卡在哪裡？</h2>
+</div>
+<div class="cols">
+<div class="card inkb">
+<h3>Hybrid Images · Oliva et al. 2006</h3>
+<p>取 A 圖的低頻 + B 圖的高頻。</p>
+<p>兩張圖要人工挑選、人工對齊；兩個分量彼此「不知道」對方存在，接縫靠運氣。</p>
+</div>
+<div class="card inkb">
+<h3>Visual Anagrams · Geng et al. CVPR 2024</h3>
+<p>對 noisy image xₜ 做轉換（旋轉、翻轉…）後各自去噪，再平均 noise estimate。</p>
+<p>但低通 / 高通會改變 xₜ 的噪聲統計 → 模型收到 out-of-distribution 輸入，去噪不收斂（論文 App. G）。</p>
+</div>
+</div>
+<p class="statement">這篇的轉折：<span class="highc">不動 xₜ，只動 noise estimate ε。</span></p>
+<p class="pg"></p>
+<aside>兩條前人路線。Oliva 2006 是經典 hybrid image，要人工對齊。同一位作者的 Visual Anagrams 是對 x_t 做 view transform，但 low-pass 一個高斯噪聲，它的變異數就變了，模型看到的不再是它訓練時的分佈，所以失敗。Factorized Diffusion 的關鍵差別：輸入模型的 x_t 永遠是原本那張，只在輸出端動手腳。</aside>
+</section>

@@ -1,0 +1,16 @@
+# Factorized Diffusion (ECCV 2024) — hacker re-implementation
+# Python 3.11 (system Python 3.14 has no torch wheels → see docs/pitfalls.md)
+--extra-index-url https://download.pytorch.org/whl/cu121
+torch==2.5.1+cu121
+diffusers==0.35.1
+transformers==4.56.2
+accelerate==1.10.1
+safetensors
+sentencepiece
+protobuf
+huggingface_hub[cli]<1.0
+numpy<2.3
+pillow
+scipy
+matplotlib
+pytest

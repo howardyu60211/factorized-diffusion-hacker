@@ -1,0 +1,26 @@
+<section id="if-findings">
+<div class="head">
+<p class="eyebrow">在 IF 上的兩個發現</p>
+<h2>Stage II 不需要分解；藏字要把 σ 調大</h2>
+</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:80px;">
+<div class="stack" style="gap:20px;">
+<p class="pairlabel">① Stage II 換成單一 prompt（消融）</p>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;">
+<div class="fig"><img src="/_blob/71f8f2d0f012b7f88e5848e7be394067" alt="stage II 也用分解的結果：盆栽層架" style="width:330px;height:330px;object-fit:cover;"><p class="figcap"><b>Stage II 分解</b></p></div>
+<div class="fig"><img src="/_blob/c48cf9a5342b8c2679f4c702fb4ab737" alt="stage II 只用 houseplants 一個 prompt：看起來和左邊一模一樣" style="width:330px;height:330px;object-fit:cover;"><p class="figcap"><b>Stage II 只用 houseplants</b></p></div>
+</div>
+<p>平均只差 <b style="color:#141B2D;">0.3 / 255</b>（PSNR 54 dB，4 個 seed）。換成不相干的「跑車」prompt 則差 6.5 / 255 → stage II 有在看文字，只是低頻已被 stage I 決定。</p>
+</div>
+<div class="stack" style="gap:20px;">
+<p class="pairlabel">② 藏字：σ = 2 時整張只剩字</p>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;">
+<div class="fig"><img src="/_blob/d76a07a79e5bf32666f89c3e3e0e9a83" alt="σ=4 的藏字結果近看：一片完整的森林" style="width:330px;height:330px;object-fit:cover;"><p class="figcap"><b>σ = 4 · 近看</b>　森林</p></div>
+<div class="fig"><img src="/_blob/437339b0fe03ecaa01f63ee95bcf2501" alt="σ=4 的藏字結果模糊後：淡淡浮現 NYCU" style="width:330px;height:330px;object-fit:cover;"><p class="figcap"><b>σ = 4 · 遠看</b>　NYCU</p></div>
+</div>
+<p>64 px 的 IF 在 σ = 2 時只在字裡長森林、背景一片平；σ 調到 3–4 才長滿整張。SD（512 px + VAE）σ = 2 就可以。</p>
+</div>
+</div>
+<p class="pg"></p>
+<aside>兩個在論文模型上才看得到的發現。第一，消融：stage II 超解析度那一步如果不做分解、只給高頻的 prompt，結果幾乎一模一樣，平均差 0.3。我們先懷疑是 bug，所以做了對照：同一張 64 像素的圖換成跑車的 prompt，就差 6.5，代表 stage II 確實有看文字，只是 hybrid 的低頻在 stage I 就決定了。實務上 stage II 可以只用一個 prompt，省下多 prompt 的計算。第二，藏字在 IF 上 σ=2 會失敗，整張只剩字；σ 調大、少鎖一點低頻，模型才有空間長滿森林。</aside>
+</section>

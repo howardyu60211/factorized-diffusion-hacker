@@ -1,0 +1,58 @@
+<section id="gen-problems">
+<div class="head">
+<p class="eyebrow">生成時遇到的問題 · 每組左邊近看、右邊遠看</p>
+<h2>為了「藏得住」，我們踩過的六個坑</h2>
+</div>
+<div style="display:grid;grid-template-columns:repeat(3,360px);gap:14px 96px;justify-content:center;">
+<div class="stack" style="gap:8px;">
+<p class="pairlabel">① 照片被「印」上去</p>
+<div style="display:grid;grid-template-columns:170px 170px;gap:10px;">
+<img src="/_blob/01a2fac523083c25cb9ccb9deaca0345" alt="聖誕樹近看，樹上有膚色和紫色色塊" style="width:170px;height:170px;object-fit:cover;border-radius:8px;">
+<img src="/_blob/df4ea5adf2b6b395a930e6ea5ead4f45" alt="模糊後是 Rick" style="width:170px;height:170px;object-fit:cover;border-radius:8px;">
+</div>
+<p style="font-size:20px;line-height:1.3;">聖誕樹上有膚色、背景一團團紫色<br><b>整個彩色低頻都鎖 → 改成分區鎖定</b></p>
+</div>
+<div class="stack" style="gap:8px;">
+<p class="pairlabel">② 臉直接貼上去</p>
+<div style="display:grid;grid-template-columns:170px 170px;gap:10px;">
+<img src="/_blob/934c60d0dc0eed34f71fb36f271d6b44" alt="聖誕樹頂上是 Rick 的臉" style="width:170px;height:170px;object-fit:cover;border-radius:8px;">
+<img src="/_blob/bd621905899d7a6fda759c480a6a1f66" alt="模糊後是 Rick" style="width:170px;height:170px;object-fit:cover;border-radius:8px;">
+</div>
+<p style="font-size:20px;line-height:1.3;">近看就是他的臉，不像天使<br><b>頭部鎖到細節（σ = 1）→ 只鎖粗彩色（σ = 2）</b></p>
+</div>
+<div class="stack" style="gap:8px;">
+<p class="pairlabel">③ 近看也是牠</p>
+<div style="display:grid;grid-template-columns:170px 170px;gap:10px;">
+<img src="/_blob/07192747dd8c3a2584cb4fc351f73d99" alt="近看是松針排成的貓頭鷹臉" style="width:170px;height:170px;object-fit:cover;border-radius:8px;">
+<img src="/_blob/d5f0d6a710ba6c63ed6869ec751ccadb" alt="模糊後是貓頭鷹" style="width:170px;height:170px;object-fit:cover;border-radius:8px;">
+</div>
+<p style="font-size:20px;line-height:1.3;">松針排成一張清楚的貓頭鷹臉<br><b>鎖了彩色、參考圖塞滿畫面 → 只鎖亮度、改用單色背景</b></p>
+</div>
+<div class="stack" style="gap:8px;">
+<p class="pairlabel">④ 遠看認不出老虎</p>
+<div style="display:grid;grid-template-columns:170px 170px;gap:10px;">
+<img src="/_blob/e5bcba2a86295016fbd9ec6451ceb064" alt="近看是橘色峽谷" style="width:170px;height:170px;object-fit:cover;border-radius:8px;">
+<img src="/_blob/abbc6afac003bd997cecdbb623b8ee12" alt="模糊後只是橘色色塊" style="width:170px;height:170px;object-fit:cover;border-radius:8px;">
+</div>
+<p style="font-size:20px;line-height:1.3;">峽谷很漂亮，但遠看只是橘色色塊<br><b>形狀要對＋老虎要鎖彩色 → 已解決（寺廟、火車）</b></p>
+</div>
+<div class="stack" style="gap:8px;">
+<p class="pairlabel">⑤ 主體被畫成雲</p>
+<div style="display:grid;grid-template-columns:170px 170px;gap:10px;">
+<img src="/_blob/1175c92760646e2a95900cb1eb0ee08d" alt="近看是柏樹和一團兔子形狀的雲" style="width:170px;height:170px;object-fit:cover;border-radius:8px;">
+<img src="/_blob/2c9be06736ef5096a9a8e39cdc9ba977" alt="模糊後是兔子形狀" style="width:170px;height:170px;object-fit:cover;border-radius:8px;">
+</div>
+<p style="font-size:20px;line-height:1.3;">兔子變成天上一團雲<br><b>近景填不滿輪廓（老人、高塔也一樣）→ 挑能佔滿輪廓的主體</b></p>
+</div>
+<div class="stack" style="gap:8px;">
+<p class="pairlabel">⑥ 對比太強，近看露餡</p>
+<div style="display:grid;grid-template-columns:170px 170px;gap:10px;">
+<img src="/_blob/8201dd4160731b73f45aa0da2de9a657" alt="近看是雪地裡排成熊貓臉的湖" style="width:170px;height:170px;object-fit:cover;border-radius:8px;">
+<img src="/_blob/21813ef43ffc00ecedfdd34195d0d3f0" alt="模糊後是熊貓" style="width:170px;height:170px;object-fit:cover;border-radius:8px;">
+</div>
+<p style="font-size:20px;line-height:1.3;">雪地裡的湖直接排成熊貓臉<br><b>主體塞滿畫面、黑白分明；降到 60% 對比也沒用 → 未解決</b></p>
+</div>
+</div>
+<p class="pg"></p>
+<aside>這頁是我們生成時踩過的坑：照片被印上去、臉直接貼上去、近看也是貓頭鷹，都靠調整「鎖什麼」解決；老虎認不出來，改鎖彩色後解決。最常見的失敗是第五個：近景填不滿輪廓，剩下的被畫成天上的雲。熊貓黑白太分明，近看就露餡，目前還沒解決。</aside>
+</section>

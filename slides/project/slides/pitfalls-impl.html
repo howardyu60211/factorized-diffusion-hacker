@@ -1,0 +1,16 @@
+<section id="pitfalls-impl">
+<div class="head">
+<p class="eyebrow">踩坑紀錄 · 實作</p>
+<h2>論文沒寫、但一定會遇到的細節</h2>
+</div>
+<table class="tbl" style="font-size:24px;">
+<tr><th style="width:30%;">坑</th><th style="width:70%;">說明與處理</th></tr>
+<tr><td>IF 的 UNet 輸出 6 個 channel</td><td>前 3 是 ε、後 3 是 learned variance（learned_range）。variance 不是噪聲 → 只分解 ε，variance 對各 prompt 取平均</td></tr>
+<tr><td>CFG 要每個 prompt 各做</td><td>εᵢ = ε_∅ + s(ε_yᵢ − ε_∅) 之後才分解。所有 prompt 看同一個 xₜ，ε_∅ 可共用：UNet 跑 N+1 次而不是 2N 次</td></tr>
+<tr><td>Stage II（64 → 256 px）</td><td>σ 要 ×4；UNet 輸入是 [xₜ, 加噪後放大的 stage I 圖]，class_labels = noise level</td></tr>
+<tr><td>Gaussian kernel 被截斷</td><td>論文固定 33 taps。在 512 px、σ = 16 時只剩 ±1σ，幾乎是 box filter → 改成 6σ taps</td></tr>
+<tr><td>線性假設不完全成立</td><td>IF 的 scheduler 開了 dynamic thresholding（對 x̂₀ 做 clip，非線性）；DDPM 還會加噪聲</td></tr>
+</table>
+<p class="pg"></p>
+<aside>實作上的坑。最容易錯的是 CFG 的順序：要先對每個 prompt 各自做 CFG，再做分解。另外 IF 的 scheduler 有 dynamic thresholding，它會 clip x0 的預測值，這是非線性操作，所以論文的線性推導其實只是近似。kernel 截斷是我們把方法移到 Stable Diffusion 時發現的。</aside>
+</section>

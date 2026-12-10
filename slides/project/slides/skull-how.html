@@ -1,0 +1,19 @@
+<section id="skull-how">
+<div class="head">
+<p class="eyebrow">改良版做法 · 讓參考圖長得像 Rick 那張照片</p>
+<h2>單色背景 → 輪廓遮罩 → 只鎖輪廓內的亮度</h2>
+</div>
+<div style="display:grid;grid-template-columns:200px 1fr 200px 1fr 1.25fr;gap:28px;align-items:center;">
+<div class="fig"><img src="/_blob/f469d4b3725ff41b81569763eeeb3782" alt="IF 生成的灰底骷髏" style="width:200px;height:200px;object-fit:cover;"></div>
+<p style="font-size:24px;"><b>① 先生成</b><br>prompt 加上「置中、單色背景」，主體不要塞滿畫面</p>
+<div class="fig"><img src="/_blob/8a05c02ac5396d773285ef621984f387" alt="輪廓遮罩：骷髏保留，背景變暗" style="width:200px;height:200px;object-fit:cover;"></div>
+<p style="font-size:24px;"><b>② 自動遮罩</b><br>輪廓內鎖低頻亮度（σ = 2）；背景只鎖粗亮度（σ = 6）</p>
+<div class="card" style="padding:16px 22px;"><p style="font-size:22px;"><b>③ 形狀吻合的近景</b><br>“an old white stone house with two dark round windows and a dark doorway, a row of white steps below”</p></div>
+</div>
+<div class="stack" style="gap:10px;">
+<img src="/_blob/4451918f30b52b169ae4ef87437be7e5" alt="同設定 8 個 seed：上排近看都是白色石屋，下排模糊後都是骷髏" style="width:1380px;height:340px;object-fit:contain;">
+<p class="cap">同一組設定、8 個 seed（上：近看，下：遠看）：8 / 8 都是石屋，也都是骷髏</p>
+</div>
+<p class="pg"></p>
+<aside>沒有照片，就先生成一張，而且讓它長得像 Rick 那張照片：主體置中、單色背景。Rick 能成功，是因為人在畫面中間、背景很單純；背景只鎖很粗的亮度，模型才有空間把它畫成天空或地面。接著自動做輪廓遮罩，只鎖輪廓內的亮度，再挑形狀吻合的近景 prompt。下面是同一組設定的 8 個 seed，8 張都是石屋，也都是骷髏。</aside>
+</section>

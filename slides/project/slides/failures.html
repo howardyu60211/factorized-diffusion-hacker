@@ -1,0 +1,15 @@
+<section id="failures">
+<div class="head">
+<p class="eyebrow">失敗案例 · 同一組 prompt、同樣 σ</p>
+<h2>貓頭鷹 + 松樹林：SD 上 4 / 4 失敗，IF 上成功</h2>
+</div>
+<div class="gallery">
+<div class="fig"><img src="/_blob/6dfb2f15a8b9aa4a31c382f6f4809d84" alt="SD 結果近看：霧中的松樹林" style="width:380px;height:380px;object-fit:cover;"><p class="figcap"><b>SD + VAE · 近看</b>　松樹林 ✓</p></div>
+<div class="fig"><img src="/_blob/534705fc2b732d5ec10f7d298d9d9a63" alt="SD 結果模糊後：只剩暗色垂直條紋，看不出貓頭鷹" style="width:380px;height:380px;object-fit:cover;"><p class="figcap"><b>SD + VAE · 遠看</b>　貓頭鷹 ✗</p></div>
+<div class="fig"><img src="/_blob/bb0ef638a18c38f09601e395aec0ac74" alt="IF 結果近看：樹林，樹枝排成眉毛" style="width:380px;height:380px;object-fit:cover;"><p class="figcap"><b>IF · 近看</b>　松樹林 ✓</p></div>
+<div class="fig"><img src="/_blob/c52f93698882ea06c2eec895f6de7dbb" alt="IF 結果模糊後：清楚的貓頭鷹臉" style="width:380px;height:380px;object-fit:cover;"><p class="figcap"><b>IF · 遠看</b>　貓頭鷹 ✓（2 / 4 seeds）</p></div>
+</div>
+<p class="statement" style="font-size:30px;">所以不是 prompt 組合本身不行，而是 SD + VAE 這條路線的弱點。我們的推測（未驗證）：每步 decode → encode 會把微弱的低頻訊號洗回 VAE 熟悉的「森林」。</p>
+<p class="pg"></p>
+<aside>一開始我們以為是 prompt 選錯：SD 上貓頭鷹配松樹林四個 seed 全失敗，模糊後只剩樹幹條紋。拿到 IF 之後用同一組 prompt、同樣 σ 再跑，四個 seed 裡兩個清楚看到貓頭鷹。所以問題出在我們的 SD 延伸，不是 prompt。推測是 VAE 每一步來回編碼，會把還很弱的低頻訊號拉回它熟悉的森林統計，但我們還沒有實驗證明。這也是 latent 模型做這件事的代價之一。</aside>
+</section>

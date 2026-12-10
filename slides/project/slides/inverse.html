@@ -1,0 +1,21 @@
+<section id="inverse">
+<div class="head">
+<p class="eyebrow">延伸 · SEC. 3.5 INVERSE PROBLEMS</p>
+<h2>固定一個分量，生成其他分量</h2>
+</div>
+<p class="math" style="font-size:32px;">xₜ ← f₁( √ᾱₜ·x_ref + √(1−ᾱₜ)·ε ) + Σᵢ≥₂ fᵢ(xₜ)</p>
+<div class="cols">
+<div class="card lowb">
+<h3>做法</h3>
+<p>每一步 update 之後，把 xₜ 的第 1 個分量換成「加了同等噪聲的參考圖」的第 1 個分量；其他分量照常生成。</p>
+</div>
+<div class="card highb">
+<h3>應用</h3>
+<p>真實照片的低頻 + prompt 的高頻 → inverse hybrid。</p>
+<p>灰階照片的灰階分量 + prompt 的色彩分量 → colorization。</p>
+</div>
+</div>
+<p class="cap">本質上是 ILVR、DDNM 這類 projection 法的簡化版 —— 論文自己也這樣說。</p>
+<p class="pg"></p>
+<aside>論文還有一個延伸：固定其中一個分量。每一步把低頻換成參考圖加上同等噪聲後的低頻，其他分量照常生成，就能把一張照片藏進生成的圖裡。我們自己的題目都建立在這一步上。</aside>
+</section>

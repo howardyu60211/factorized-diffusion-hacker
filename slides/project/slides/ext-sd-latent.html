@@ -1,0 +1,15 @@
+<section id="ext-sd-latent">
+<div class="head">
+<p class="eyebrow">挑戰論文的限制 · STABLE DIFFUSION v1.4</p>
+<h2>先驗證：直接在 latent 上分解，真的不行</h2>
+</div>
+<div class="gallery">
+<div class="fig"><img src="/_blob/0dec32d3f9daedecd51eb13347534541" alt="latent 空間做 color hybrid 的彩色結果：一隻兔子" style="width:380px;height:380px;object-fit:cover;"><p class="figcap"><b>Color hybrid · 彩色</b><br>prompt：兔子 ✓</p></div>
+<div class="fig"><img src="/_blob/595d62ab5666b57eba576d05ed44fe1a" alt="latent 空間做 color hybrid 的灰階結果：仍然是兔子，沒有火山" style="width:380px;height:380px;object-fit:cover;"><p class="figcap"><b>Color hybrid · 灰階</b><br>prompt：火山 —— 完全沒出現</p></div>
+<div class="fig"><img src="/_blob/7388871dd1e3dcc4f2df17f0577e3ad0" alt="latent 空間做 hybrid 的結果，近看是盆栽" style="width:380px;height:380px;object-fit:cover;"><p class="figcap"><b>Hybrid · 近看</b><br>盆栽，但有格紋</p></div>
+<div class="fig"><img src="/_blob/eb1a22d8b2d673ec5b1ea7585a8bcff3" alt="latent 空間做 hybrid 的結果模糊後，老虎很淡" style="width:380px;height:380px;object-fit:cover;"><p class="figcap"><b>Hybrid · 遠看</b><br>老虎很淡</p></div>
+</div>
+<p class="statement" style="font-size:32px;">latent 的 4 個 channel 取平均 ≠ 灰階；latent 的頻率 ≠ 影像的頻率。Color hybrid 4 / 4 失敗。</p>
+<p class="pg"></p>
+<aside>論文說只能用 pixel diffusion，我們先自己驗證。在 Stable Diffusion 的 latent 上直接套同樣的分解：color hybrid 完全失敗，因為 latent 四個 channel 的平均不是灰階，灰階 prompt 火山根本沒出現，四個 seed 都一樣。Hybrid 勉強有一點，但有格紋和過飽和，和論文 Appendix F 的觀察一致。</aside>
+</section>

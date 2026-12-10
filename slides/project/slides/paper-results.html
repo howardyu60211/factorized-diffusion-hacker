@@ -1,0 +1,19 @@
+<section id="paper-results" class="dark">
+<div class="head">
+<p class="eyebrow">論文結果 · TAB. 1–2</p>
+<h2>對上 2006 年的經典 hybrid（8 組圖）</h2>
+</div>
+<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:64px;">
+<div class="stat"><p class="big">78.9%</p><p>受試者認為「品質較好」</p></div>
+<div class="stat"><p class="big lowc">83.3%</p><p>認為「低頻 prompt 較清楚」</p></div>
+<div class="stat"><p class="big highc">63.3%</p><p>認為「高頻 prompt 較清楚」</p></div>
+</div>
+<table class="tbl" style="color:#F7F5F0;font-size:26px;">
+<tr><th style="width:40%;">CLIP score（多種模糊程度取 max）</th><th style="width:30%;">Oliva et al.</th><th style="width:30%;">Factorized Diffusion</th></tr>
+<tr><td>低頻 prompt</td><td>0.261</td><td>0.271</td></tr>
+<tr><td>高頻 prompt</td><td>0.272</td><td>0.292</td></tr>
+</table>
+<p class="cap">2AFC 人類實驗，Amazon MTurk，N = 77。百分比 = 選擇 Factorized Diffusion 的比例。</p>
+<p class="pg"></p>
+<aside>論文的量化結果。人類實驗是兩兩比較，挑哪一張比較好、哪一張比較看得出 prompt。品質和低頻 prompt 大勝；高頻 prompt 只有 63%，代表近看的那個主體比較難做好，這也是我們自己實驗時看到的現象。CLIP score 是對不同模糊程度取最大值，因為 hybrid 在不同距離才看得出來。</aside>
+</section>

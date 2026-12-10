@@ -1,0 +1,15 @@
+<section id="ext-colorblind" data-transition="fade">
+<div class="head">
+<p class="eyebrow">我們的延伸 · 新的分解</p>
+<h2>色盲 hybrid：一般人和紅綠色盲看到不同東西</h2>
+</div>
+<div class="gallery">
+<div class="fig"><img src="/_blob/23320a3b4a2f859efe5410c179aae05c" alt="一般視覺：水彩山景中有一隻紅色狐狸的形狀" style="width:380px;height:380px;object-fit:cover;"><p class="figcap"><b>一般視覺</b>　紅狐狸</p></div>
+<div class="fig"><img src="/_blob/e7bc37ca8f44b41ec43929dfb538e0e7" alt="紅綠色盲模擬：只剩水彩山景，狐狸消失" style="width:380px;height:380px;object-fit:cover;"><p class="figcap"><b>紅綠色盲模擬</b>　只剩山景</p></div>
+<div class="fig"><img src="/_blob/40815ab5eec36f320984bf9e5bcc9d90" alt="一般視覺：畫面中有紅色草莓" style="width:380px;height:380px;object-fit:cover;"><p class="figcap"><b>一般視覺</b>　草莓</p></div>
+<div class="fig"><img src="/_blob/14e781dd6a2e1e07a75989f868333503" alt="紅綠色盲模擬：草莓消失，看起來是一棵樹" style="width:380px;height:380px;object-fit:cover;"><p class="figcap"><b>紅綠色盲模擬</b>　一棵樹</p></div>
+</div>
+<p class="math" style="font-size:28px;">x = P·x + (I − P)·x　　P = Viénot (1999) 色盲模擬矩陣：秩 2、P² = P（投影）</p>
+<p class="pg"></p>
+<aside>這是我們自己加的分解，論文沒有。Viénot 1999 的色盲模擬本身就是一個 3 乘 3 的線性投影：把 RGB 投影到紅綠色盲看得到的平面上。所以可以直接塞進 Factorized Diffusion：投影分量配 prompt A（山、樹），剩下的紅綠軸配 prompt B（狐狸、草莓）。而且它是投影，所以照前面的分析是零串擾。可以問台下有沒有紅綠色盲的同學，或請大家打開手機的色彩濾鏡（紅綠色弱）看看。注意：這裡的模擬矩陣直接套在 gamma 編碼後的像素上，嚴格來說 Viénot 是定義在線性 RGB 的。</aside>
+</section>

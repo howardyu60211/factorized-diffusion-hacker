@@ -1,0 +1,20 @@
+<section id="own-task-process">
+<div class="head">
+<p class="eyebrow">生成過程 · 每 2 步取一格（30 步 DDIM）</p>
+<h2>樹幹一步步長到字的位置上</h2>
+</div>
+<div class="cols-wide" style="grid-template-columns:300px 1fr;gap:64px;align-items:start;">
+<div class="stack" style="gap:24px;">
+<div class="fig"><img src="/_blob/97da5de2a7126814ab771ebf80768707" alt="我們的參考圖：深綠底上淺綠色的 NYCU 字樣" style="width:300px;height:300px;object-fit:cover;"><p class="figcap"><b>x_ref</b>　Pillow 畫的字</p></div>
+<div class="card highb" style="padding:24px 28px;">
+<p style="font-size:24px;"><b style="color:#141B2D;">坑：</b>黑底白字對比太強，整張圖只剩字。改成森林的綠色系、中等對比才藏得住。</p>
+</div>
+</div>
+<div class="stack" style="gap:16px;">
+<img src="/_blob/5851c4238e80e0783e0f7beb34b8220d" alt="去噪過程動畫：左欄是預測的乾淨影像，中欄低頻分量一直是 NYCU，右欄高頻分量從雜訊逐漸變成樹幹" style="width:1300px;height:507px;object-fit:contain;border-radius:12px;">
+<p class="cap">左：x̂₀ 預測　中：f_low（每步被換成 x_ref）　右：f_high（prompt 生成）</p>
+</div>
+</div>
+<p class="pg"></p>
+<aside>這是生成過程的動畫。中間那欄從頭到尾都是 NYCU，因為每一步都被換成參考圖的低頻。右邊高頻一開始是雜訊，慢慢長出樹幹，而且樹幹之間的亮帶剛好落在字的位置：模型為了讓整張圖合理，自己把森林的光影排成了字。左邊是兩者加起來。踩坑：一開始用黑底白字，低頻對比太強，整張圖只剩字；改成和森林同色系、中等對比就自然了。</aside>
+</section>

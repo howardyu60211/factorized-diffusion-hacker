@@ -1,0 +1,25 @@
+<section id="decomps">
+<div class="head">
+<p class="eyebrow">換一個分解，就是一種新錯覺 · SEC. 3.4</p>
+<h2>六種分解，同一個方法</h2>
+</div>
+<div style="display:grid;grid-template-columns:1fr 400px;gap:56px;align-items:start;">
+<table class="tbl" style="font-size:24px;">
+<tr><th style="width:20%;">分解</th><th style="width:32%;">分量 fᵢ(x)</th><th style="width:24%;">得到</th><th style="width:24%;">怎麼看</th></tr>
+<tr><td>高 / 低頻</td><td>G_σ(x)，x − G_σ(x)</td><td>Hybrid image</td><td>遠看 vs 近看</td></tr>
+<tr><td>三層 Laplacian</td><td>低、中、高三個頻帶</td><td>Triple hybrid</td><td>三種距離</td></tr>
+<tr><td>灰階 / 色彩</td><td>通道平均，殘差</td><td>Color hybrid</td><td>暗光 vs 亮光</td></tr>
+<tr><td>動態模糊</td><td>K ∗ x，x − K ∗ x</td><td>Motion hybrid</td><td>晃動 vs 靜止</td></tr>
+<tr><td>空間遮罩</td><td>mᵢ ⊙ x</td><td>= MultiDiffusion</td><td>區域各自的 prompt</td></tr>
+<tr><td>縮放</td><td>aᵢ · x</td><td>= CFG / Composable Diffusion</td><td>概念 AND</td></tr>
+</table>
+<div class="hy" style="--size:400px;">
+<div class="hy-box"><img class="near fragment" data-fragment-index="1" src="/_blob/7276bc18d154f5da9bd85fd34c42baa0" alt="論文 Fig. 1 的 hybrid image 近看：一叢白色盆栽"><img class="far fragment" data-fragment-index="1" src="/_blob/fd086806c7c4e6715066a2980e58b4dd" alt="縮小後：瑪麗蓮夢露的臉"></div>
+<div class="hy-cap figcap"><p class="near"><b>近看</b>　a photo of houseplants</p><p class="far fragment" data-fragment-index="1"><b>遠看</b>　a photo of marilyn monroe</p></div>
+<p class="figcap" style="font-size:20px;">圖：論文 Fig. 1（Geng et al., ECCV 2024）</p>
+</div>
+</div>
+<p class="cap">論文主打前四種「感知錯覺」；後兩種說明這個框架涵蓋了既有方法。</p>
+<p class="pg"></p>
+<aside>換一個分解，就是一種新錯覺。右邊是論文 Fig. 1 的原圖：近看是一叢盆栽，【按】縮小之後是瑪麗蓮夢露，這就是高低頻分解的 hybrid image。灰階與色彩是 color hybrid，動態模糊是 motion hybrid。最後兩列說明 MultiDiffusion 和 CFG 也都是這個框架的特例。</aside>
+</section>

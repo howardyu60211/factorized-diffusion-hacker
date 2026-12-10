@@ -1,0 +1,35 @@
+<section id="sigma-sweep">
+<div class="head">
+<p class="eyebrow">消融實驗 · 同一個 seed，只改 σ</p>
+<h2>σ 是兩個 prompt 之間的旋鈕</h2>
+</div>
+<div style="display:grid;grid-template-columns:96px repeat(5,224px);gap:10px 40px;align-items:center;">
+<span></span>
+<p class="pairlabel">σ = 1.0</p>
+<p class="pairlabel">σ = 1.5</p>
+<p class="pairlabel">σ = 2.0 <span style="font-weight:400;color:#646B7E;">預設</span></p>
+<p class="pairlabel">σ = 2.5</p>
+<p class="pairlabel">σ = 3.0</p>
+<p class="pairlabel highc" style="color:#A4511A;">近看</p>
+<img src="/_blob/2289114e1685c47fda374cd150003142" alt="σ=1.0 近看：整張是老虎臉，混著一些盆栽和金屬碗" style="width:224px;height:224px;object-fit:cover;border-radius:10px;">
+<img src="/_blob/ffc764095367a0a37c6edbe950cd9fce" alt="σ=1.5 近看：橘色房間裡的盆栽" style="width:224px;height:224px;object-fit:cover;border-radius:10px;">
+<img src="/_blob/e7ff8e9d0494a767117e19fdb6d49fde" alt="σ=2.0 近看：橘色房間裡的盆栽" style="width:224px;height:224px;object-fit:cover;border-radius:10px;">
+<img src="/_blob/243c28c26addc61e6dff1446c41fe248" alt="σ=2.5 近看：紅色房間裡的盆栽" style="width:224px;height:224px;object-fit:cover;border-radius:10px;">
+<img src="/_blob/c351cea026f4ab826a3587aa0fac64c0" alt="σ=3.0 近看：紅色房間裡的盆栽" style="width:224px;height:224px;object-fit:cover;border-radius:10px;">
+<p class="pairlabel" style="color:#2E5FD0;">遠看</p>
+<img src="/_blob/8c66dca867d0420a60ac776784f615c9" alt="σ=1.0 模糊後：清楚的老虎臉" style="width:224px;height:224px;object-fit:cover;border-radius:10px;">
+<img src="/_blob/403fea6acc8b9f4952e9d45a71287802" alt="σ=1.5 模糊後：老虎臉" style="width:224px;height:224px;object-fit:cover;border-radius:10px;">
+<img src="/_blob/652856c7a81bd4e082546838067a8879" alt="σ=2.0 模糊後：老虎臉" style="width:224px;height:224px;object-fit:cover;border-radius:10px;">
+<img src="/_blob/29006da0c4098514be743e83f0862beb" alt="σ=2.5 模糊後：紅色色塊，老虎變淡" style="width:224px;height:224px;object-fit:cover;border-radius:10px;">
+<img src="/_blob/8543da03f431b92866a8e73906885648" alt="σ=3.0 模糊後：紅綠色塊，幾乎看不出老虎" style="width:224px;height:224px;object-fit:cover;border-radius:10px;">
+<span></span>
+<p class="figcap">老虎蓋過盆栽</p>
+<p class="figcap"><b>平衡 ✓</b></p>
+<p class="figcap"><b>平衡 ✓</b></p>
+<p class="figcap">老虎變淡</p>
+<p class="figcap">幾乎只剩盆栽</p>
+</div>
+<p class="cap">σ 以 64 px 為單位（512 px 下 ×8）。σ 越小 → 低頻帶越寬 → 低頻 prompt（老虎）分到越多。遠看一律用同一個模糊。</p>
+<p class="pg"></p>
+<aside>最重要的參數是高斯的 σ。σ 越小，老虎分到的頻帶越寬，σ=1 時連近看都是老虎；σ 越大，老虎只剩色塊。1.5 到 2 最平衡，而且每組 prompt 的最佳值都不同，要掃。</aside>
+</section>

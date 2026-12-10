@@ -1,0 +1,29 @@
+<section id="own-task-rick-how">
+<div class="head">
+<p class="eyebrow">怎麼做 · 論文 Eq. 20 的 inverse problem，加上空間分區</p>
+<h2>不要鎖住整個低頻，只鎖「認得出是他」需要的部分</h2>
+</div>
+<div style="display:grid;grid-template-columns:620px 300px 1fr;gap:56px;align-items:start;">
+<div class="stack" style="gap:16px;">
+<p class="pairlabel">① 第一版：整個低頻都固定成照片</p>
+<div style="display:grid;grid-template-columns:300px 300px;gap:20px;">
+<div class="fig"><img src="/_blob/01a2fac523083c25cb9ccb9deaca0345" alt="聖誕樹近看：樹身帶著粉紅色調，背景是一團團無意義的紫色色塊" style="width:300px;height:300px;object-fit:cover;"><p class="figcap"><b>近看</b>　聖誕樹</p></div>
+<div class="fig"><img src="/_blob/df4ea5adf2b6b395a930e6ea5ead4f45" alt="聖誕樹模糊後：看得出人像" style="width:300px;height:300px;object-fit:cover;"><p class="figcap"><b>遠看</b>　Rick ✓</p></div>
+</div>
+<p style="font-size:26px;">遠看成功，但近看像把照片印在樹上：膚色、背景的色塊都被硬留下來。</p>
+</div>
+<div class="stack" style="gap:16px;">
+<p class="pairlabel">② 改成分區鎖定</p>
+<div class="fig"><img src="/_blob/4b5f51fba1fc53eabce8b938b3962e37" alt="遮罩圖：頭部橘色、身體藍色、背景淺灰" style="width:300px;height:300px;object-fit:cover;border:1px solid #D5DBE6;"></div>
+</div>
+<div class="stack" style="gap:16px;">
+<div class="card" style="border-left:8px solid #D96B1F;padding:16px 24px;"><p style="font-size:26px;"><b>頭（橘）</b>　鎖低頻<b>彩色</b>：橘髮是認人的關鍵</p></div>
+<div class="card" style="border-left:8px solid #1F5FD1;padding:16px 24px;"><p style="font-size:26px;"><b>身體（藍）</b>　只鎖低頻<b>亮度</b>（σ = 2）：留住姿勢</p></div>
+<div class="card" style="border-left:8px solid #B8C0CE;padding:16px 24px;"><p style="font-size:26px;"><b>背景（灰）</b>　只鎖粗亮度（σ = 6）：天空讓模型畫</p></div>
+<p style="font-size:24px;">三項都是 x 的線性函數 → 還是論文的 factorized 框架，Eq. 20 的投影照樣成立。</p>
+</div>
+</div>
+<p class="statement" style="font-size:28px;">最後一步是挑 prompt：找一個本身的低頻就長得像他的東西（橘色山頂、深色岩壁、白色雪溝）。</p>
+<p class="pg"></p>
+<aside>做法是論文的 inverse problem。但第一版鎖住整個低頻，近看就像把照片印在樹上。所以我們改成分區鎖定：頭部鎖彩色，因為橘髮是認人的關鍵；身體只鎖亮度；背景只鎖很粗的亮度，讓模型自己畫天空。三項都是線性的，仍在論文框架內。最後再挑一個低頻本來就像他的 prompt，也就是山。</aside>
+</section>

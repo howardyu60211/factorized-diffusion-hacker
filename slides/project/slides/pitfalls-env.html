@@ -1,0 +1,16 @@
+<section id="pitfalls-env">
+<div class="head">
+<p class="eyebrow">踩坑紀錄 · 環境</p>
+<h2>為了塞進 8 GB 筆電</h2>
+</div>
+<table class="tbl" style="font-size:24px;">
+<tr><th style="width:26%;">症狀</th><th style="width:34%;">原因</th><th style="width:40%;">我們的解法</th></tr>
+<tr><td>nvidia-smi：NVML version mismatch</td><td>系統升級後沒重開機，kernel module 與 user-space driver 版本不同</td><td>CUDA 其實還能算；改用 torch.cuda.max_memory_allocated() 量 VRAM</td></tr>
+<tr><td>pip 找不到 torch wheel</td><td>Arch 的系統 Python 是 3.14</td><td>uv venv --python 3.11，torch 2.5.1 + cu121</td></tr>
+<tr><td>GatedRepoError</td><td>DeepFloyd IF 需要同意授權</td><td>HF 頁面同意（stage I、II 各一次）+ hf auth login</td></tr>
+<tr><td>整個 repo 約 40 GB</td><td>.bin、safetensors、fp32、fp16、8-bit T5 全放在一起</td><td>allow_patterns 只抓 fp16 safetensors，約 11 GB</td></tr>
+<tr><td>T5-XXL 塞不進 GPU</td><td>4.7B 參數，fp16 也要 9.5 GB</td><td>T5 放 CPU 用 bf16 跑一次，embedding 存檔；GPU 只放兩個 UNet</td></tr>
+</table>
+<p class="pg"></p>
+<aside>環境的坑。第一個最有趣：nvidia-smi 壞了，但 PyTorch 還能用 GPU，因為 NVML 是管理介面、計算走的是 libcuda。T5-XXL 是最大的問題，它比兩個 UNet 加起來大五倍，所以我們只在 CPU 上跑一次，把 embedding 存成檔案，之後完全不用載入。</aside>
+</section>

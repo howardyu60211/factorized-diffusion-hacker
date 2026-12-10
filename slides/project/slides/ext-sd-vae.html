@@ -1,0 +1,21 @@
+<section id="ext-sd-vae">
+<div class="head">
+<p class="eyebrow">我們的解法 · 在 x̂₀ 上透過 VAE 組合</p>
+<h2>把分解搬回像素空間：Stable Diffusion 也做得到</h2>
+</div>
+<div class="cols-wide" style="grid-template-columns:1fr 1.25fr;align-items:start;">
+<div class="stack" style="gap:20px;">
+<p class="math" style="font-size:26px;">x̂₀,ᵢ = (zₜ − √(1−ᾱ)·εᵢ) / √ᾱ<br>x̂₀ = Σᵢ fᵢ( Dec(x̂₀,ᵢ) )<br>ε̃ = (zₜ − √ᾱ·Enc(x̂₀)) / √(1−ᾱ)</p>
+<p>對 pixel model，x̂₀ 對 ε 是 affine，且 Σᵢ fᵢ = I → 組合 x̂₀ <b style="color:#141B2D;">完全等價</b>於組合 ε。所以這就是論文的方法，只是中間插了 VAE。</p>
+<p>代價：每步 N 次 decode + 1 次 encode，<b style="color:#141B2D;">5.4 s → 18.9 s</b> / 張（RTX 4060，30 步）。</p>
+</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:32px;">
+<div class="fig"><img src="/_blob/69b6e42e4a82ab236ce2f6ccc59199e2" alt="VAE 組合法的 color hybrid 彩色結果：火山上出現橘色兔子" style="width:400px;height:250px;object-fit:cover;"><p class="figcap"><b>Color · 彩色</b>　兔子浮現</p></div>
+<div class="fig"><img src="/_blob/eb1112c7c73c24fb56d599a319a35a46" alt="VAE 組合法的 color hybrid 灰階結果：一座冒煙的火山" style="width:400px;height:250px;object-fit:cover;"><p class="figcap"><b>Color · 灰階</b>　火山 ✓</p></div>
+<div class="fig"><img src="/_blob/91ea0413009c73b9fa26225a0bbeb575" alt="VAE 組合法的 hybrid 近看：盆栽" style="width:400px;height:250px;object-fit:cover;"><p class="figcap"><b>Hybrid · 近看</b>　盆栽</p></div>
+<div class="fig"><img src="/_blob/40646f7cfeba601352084d94b1316b48" alt="VAE 組合法的 hybrid 遠看：清楚的老虎臉" style="width:400px;height:250px;object-fit:cover;"><p class="figcap"><b>Hybrid · 遠看</b>　老虎 ✓</p></div>
+</div>
+</div>
+<p class="pg"></p>
+<aside>我們的解法。關鍵觀察：對 pixel model，x0 的預測是 epsilon 的 affine 函數，加上分解加總等於原圖，所以組合 x0 和組合 epsilon 是一模一樣的事情。那對 latent model，我們就把每個 prompt 的 x0 預測解碼到像素、在像素空間做分解組合、再編碼回 latent，換算回 epsilon 給 DDIM 用。結果 color hybrid 成功了：灰階是火山，彩色浮現兔子。代價是每一步要多做 VAE，大約慢 3.5 倍。原本封面那張老虎盆栽圖就是這樣做出來的。</aside>
+</section>

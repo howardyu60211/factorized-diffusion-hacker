@@ -1,0 +1,19 @@
+<section id="if-repro" class="dark">
+<div class="head">
+<p class="eyebrow">重現 · 論文用的 DeepFloyd IF（64 → 256 px），我們自己的 sampler</p>
+<h2>在論文的模型上，我們的實作跑得出 hybrid</h2>
+</div>
+<div class="gallery">
+<div class="fig"><img src="/_blob/0529aa039d7b8d600c40c252d951c0bf" alt="IF hybrid 近看：一株條紋盆栽，葉子紋路排成對稱的臉" style="width:380px;height:380px;object-fit:cover;"><p class="figcap"><b>近看</b>　a photo of houseplants</p></div>
+<div class="fig"><img src="/_blob/419f3a4d9bd8144ef880abe213ae5cf4" alt="IF hybrid 遠看：老虎臉" style="width:380px;height:380px;object-fit:cover;"><p class="figcap"><b>遠看</b>　a photo of a tiger</p></div>
+<div class="fig"><img src="/_blob/bb0ef638a18c38f09601e395aec0ac74" alt="IF hybrid 近看：一片樹幹，上方的樹枝排成眉毛形狀" style="width:380px;height:380px;object-fit:cover;"><p class="figcap"><b>近看</b>　a photo of a pine forest</p></div>
+<div class="fig"><img src="/_blob/c52f93698882ea06c2eec895f6de7dbb" alt="IF hybrid 遠看：清楚的貓頭鷹臉" style="width:380px;height:380px;object-fit:cover;"><p class="figcap"><b>遠看</b>　a photo of an owl</p></div>
+</div>
+<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:64px;">
+<div class="stat"><p class="big" style="font-size:72px;">13.6 s</p><p>一張 256 px（stage I + II，各 30 步）</p></div>
+<div class="stat"><p class="big lowc" style="font-size:72px;">2.4 GiB</p><p>VRAM 峰值：T5 放 CPU 只跑一次</p></div>
+<div class="stat"><p class="big highc" style="font-size:72px;">19 組</p><p>實驗 × 4 seeds，一個指令 run_all.sh</p></div>
+</div>
+<p class="pg"></p>
+<aside>先在論文用的 DeepFloyd IF 上重現：老虎配盆栽、貓頭鷹配松樹林都做得出來。筆電上一張約 13.6 秒，VRAM 峰值 2.4 GiB，關鍵是 T5 只在 CPU 上跑一次。19 組實驗一個指令就能重現。</aside>
+</section>

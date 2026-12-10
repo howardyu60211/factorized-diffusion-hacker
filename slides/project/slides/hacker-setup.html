@@ -1,0 +1,23 @@
+<section id="hacker-setup" class="dark">
+<div class="head">
+<p class="eyebrow">駭客時間</p>
+<h2>從零寫 sampler，跑在 8 GB 筆電上</h2>
+</div>
+<div class="cols">
+<div class="stack" style="gap:28px;">
+<p><b style="color:#F7F5F0;">硬體：</b>RTX 4060 Laptop 8 GB</p>
+<p><b style="color:#F7F5F0;">只借零件：</b>diffusers 的 UNet2DConditionModel + DDPMScheduler；取樣迴圈、CFG、分解、inverse projection 全部自己寫，不用官方 code、不用 pipeline</p>
+<p><b style="color:#F7F5F0;">先寫測試：</b>35 個單元測試檢查分解的完整性、線性，以及 Eq. (13)</p>
+</div>
+<table class="tbl" style="color:#F7F5F0;font-size:24px;">
+<tr><th style="width:52%;">檔案</th><th style="width:48%;">內容</th></tr>
+<tr><td>decompositions.py</td><td>8 種分解（含 2 種我們新增的）</td></tr>
+<tr><td>sampler.py</td><td>IF stage I / II 的 factorized 迴圈</td></tr>
+<tr><td>models.py</td><td>8 GB 的取捨：T5 放 CPU + 快取</td></tr>
+<tr><td>sd_generate.py</td><td>延伸：在 Stable Diffusion 上跑</td></tr>
+<tr><td>test_decompositions.py</td><td>完整性、線性、串擾</td></tr>
+</table>
+</div>
+<p class="pg"></p>
+<aside>接著是環境。硬體只有一台 8 GB 的 RTX 4060 筆電。我們只借 diffusers 的 UNet 和 scheduler，取樣迴圈、CFG、分解和 inverse projection 全部自己寫，並先寫了 35 個單元測試，檢查每個分解都完整而且線性。</aside>
+</section>

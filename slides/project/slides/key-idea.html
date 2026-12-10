@@ -1,0 +1,39 @@
+<section id="key-idea">
+<div class="head">
+<p class="eyebrow">核心方法 · EQ. (4)</p>
+<h2>每個分量各聽一個 prompt</h2>
+</div>
+<div class="flow">
+<div class="node" style="--i:0;" >
+<p class="nt">xₜ</p>
+<p>同一張 noisy image</p>
+</div>
+<x-shape kind="arrow-right" class="arrow"></x-shape>
+<div class="stack" style="gap:28px;">
+<div class="node lown"><p class="nt">ε₁ = ε_θ(xₜ, y₁, t)</p><p>y₁ = “a photo of a tiger”</p></div>
+<div class="node highn"><p class="nt">ε₂ = ε_θ(xₜ, y₂, t)</p><p>y₂ = “a photo of houseplants”</p></div>
+</div>
+<x-shape kind="arrow-right" class="arrow"></x-shape>
+<div class="stack" style="gap:28px;">
+<div class="node lown"><p class="nt lowc">f_low(ε₁)</p><p>Gaussian 低通</p></div>
+<div class="node highn"><p class="nt highc">f_high(ε₂)</p><p>ε₂ − G(ε₂)</p></div>
+</div>
+<x-shape kind="arrow-right" class="arrow"></x-shape>
+<div class="node sum">
+<p class="nt">ε̃ = Σᵢ fᵢ(εᵢ)</p>
+<p>拿去做一般的 DDPM / DDIM update</p>
+</div>
+</div>
+<div style="display:flex;align-items:center;gap:48px;">
+<div style="display:flex;gap:16px;">
+<div class="fig"><img src="/_blob/0529aa039d7b8d600c40c252d951c0bf" alt="我們用這組 prompt 在 DeepFloyd IF 上生成的 hybrid 近看：一株條紋盆栽" style="width:176px;height:176px;object-fit:cover;"><p class="figcap" style="font-size:22px;"><b>近看</b>　盆栽</p></div>
+<div class="fig"><img src="/_blob/419f3a4d9bd8144ef880abe213ae5cf4" alt="同一張圖模糊後：老虎臉" style="width:176px;height:176px;object-fit:cover;"><p class="figcap" style="font-size:22px;"><b>遠看</b>　老虎</p></div>
+</div>
+<div class="stack" style="gap:12px;">
+<p class="cap">← 我們自己選的範例 prompt，用 DeepFloyd IF 跑出來的結果（不是論文的圖）</p>
+<p class="math" style="font-size:30px;">影像分解 x = Σᵢ fᵢ(x)　→　組合 noise：ε̃ = Σᵢ fᵢ(εᵢ)</p>
+</div>
+</div>
+<p class="pg"></p>
+<aside>方法的核心只有一個式子。接下來用「老虎配盆栽」當範例。這組 prompt 是我們自己選的，左下角是我們用論文方法跑出的結果，不是論文的圖。每一步 denoising，同一張 noisy image 用兩個 prompt 各估一次噪聲。老虎那份取低頻、盆栽那份取高頻，加起來當成新的噪聲估計，再做一般的 DDPM 或 DDIM update。為什麼遠看是老虎？因為距離一遠，人眼只剩低頻；近看時注意的是邊緣和紋理，也就是高頻。不用訓練、不用額外網路，是 zero-shot 的方法。</aside>
+</section>

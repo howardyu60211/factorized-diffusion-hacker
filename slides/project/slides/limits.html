@@ -1,0 +1,23 @@
+<section id="limits">
+<div class="head">
+<p class="eyebrow">論文自己承認的限制 · SEC. 4.4</p>
+<h2>三個限制</h2>
+</div>
+<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:40px;">
+<div class="card inkb">
+<h3>只能用 pixel diffusion</h3>
+<p>頻率、通道平均在 latent 空間沒有意義，所以只用 DeepFloyd IF。</p>
+<p class="highc" style="font-weight:700;">→ 我們後面會挑戰這一點</p>
+</div>
+<div class="card inkb">
+<h3>隨機樣本品質普通</h3>
+<p>好圖要挑 seed、挑 prompt。論文 Fig. 9 的隨機樣本有不少失敗。</p>
+</div>
+<div class="card inkb">
+<h3>一個 prompt 蓋掉另一個</h3>
+<p>常常整張只剩一個主體。要調 σ，或選「有彈性」的主體（houseplants、canyon）。</p>
+</div>
+</div>
+<p class="pg"></p>
+<aside>作者很誠實地放了隨機樣本。我們自己跑也一樣：大約一半的 seed 能用，要挑。挑 prompt 的經驗法則：至少一個主體要有彈性，像盆栽、峽谷，形狀可以配合另一個主體；hybrid 和 motion 用 photo of，color hybrid 用 watercolor。</aside>
+</section>

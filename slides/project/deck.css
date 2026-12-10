@@ -1,0 +1,178 @@
+:root {
+  --ink: #141B2D;
+  --paper: #F7F5F0;
+  --paper2: #ECE8DF;
+  --card: #FBFAF6;
+  --line: #D6D0C3;
+  --body: #474E60;
+  --muted: #646B7E;
+  --low: #2E5FD0;
+  --high: #D9731F;
+  --high-text: #A4511A;
+  --dark-body: #C3CADA;
+  --code-bg: #1C2438;
+  --code-ink: #E6E9F0;
+  --add: #86D69A;
+  --del: #F2998D;
+  --cm: #8F98AD;
+}
+
+body { font-family: 'Noto Sans TC', Arial, sans-serif; color: var(--ink); }
+
+section {
+  counter-increment: page;
+  background: var(--paper);
+  padding: 112px 128px 160px;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  box-sizing: border-box;
+}
+section.dark { background: var(--ink); }
+section.alt { background: var(--paper2); }
+
+.eyebrow {
+  font-family: 'JetBrains Mono', 'Courier New', monospace;
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: var(--high-text);
+}
+section.dark .eyebrow { color: var(--high); }
+
+h1 { font-size: 120px; font-weight: 900; line-height: 1.05; color: var(--paper); }
+h2 { font-size: 64px; font-weight: 700; line-height: 1.2; color: var(--ink); }
+section.dark h2 { color: var(--paper); }
+h3 { font-size: 40px; font-weight: 700; line-height: 1.3; color: var(--ink); }
+section.dark h3 { color: var(--paper); }
+p { font-size: 30px; line-height: 1.55; color: var(--body); }
+section.dark p { color: var(--dark-body); }
+
+.head { display: flex; flex-direction: column; gap: 16px; }
+.lead { font-size: 36px; }
+.cap { font-size: 24px; color: var(--muted); }
+section.dark .cap { color: var(--dark-body); }
+.statement { font-size: 40px; font-weight: 700; line-height: 1.4; color: var(--ink); }
+section.dark .statement { color: var(--paper); }
+
+.lowc { color: var(--low); }
+.highc { color: var(--high-text); }
+section.dark .highc { color: var(--high); }
+
+.pg {
+  position: absolute;
+  right: 128px;
+  bottom: 64px;
+  width: 200px;
+  text-align: right;
+  font-family: 'JetBrains Mono', 'Courier New', monospace;
+  font-size: 24px;
+  color: var(--muted);
+}
+.pg::after { content: counter(page); }
+
+.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; flex: 1; }
+.cols-wide { display: grid; grid-template-columns: 1.15fr 1fr; gap: 64px; flex: 1; align-items: center; }
+.stack { display: flex; flex-direction: column; gap: 24px; }
+
+.card {
+  background: var(--card);
+  border: 2px solid var(--line);
+  border-radius: 16px;
+  padding: 36px 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+section.alt .card { background: var(--paper); }
+.card.lowb { border-top: 8px solid var(--low); }
+.card.highb { border-top: 8px solid var(--high); }
+.card.inkb { border-top: 8px solid var(--ink); }
+
+.code {
+  font-family: 'JetBrains Mono', 'Courier New', monospace;
+  font-size: 24px;
+  line-height: 1.6;
+  background: var(--code-bg);
+  color: var(--code-ink);
+  padding: 32px 40px;
+  border-radius: 16px;
+}
+.add { color: var(--add); }
+.del { color: var(--del); }
+.cm { color: var(--cm); }
+
+.math {
+  font-family: 'JetBrains Mono', 'Courier New', monospace;
+  font-size: 34px;
+  line-height: 1.6;
+  color: var(--ink);
+}
+section.dark .math { color: var(--paper); }
+
+.tbl { font-size: 26px; color: var(--ink); width: 100%; }
+
+.big { font-size: 120px; font-weight: 900; line-height: 1; color: var(--paper); }
+.big.lowc { color: #7FA3F0; }
+.big.highc { color: var(--high); }
+.stat { display: flex; flex-direction: column; gap: 12px; }
+
+/* key-idea diagram */
+.flow { display: flex; align-items: center; justify-content: space-between; gap: 24px; flex: 1; }
+.node {
+  background: var(--card);
+  border: 2px solid var(--line);
+  border-radius: 14px;
+  padding: 28px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.node p { font-size: 28px; line-height: 1.35; }
+.node .nt { font-size: 36px; font-weight: 700; color: var(--ink); white-space: nowrap; }
+.node.lown { border: 3px solid var(--low); }
+.node.highn { border: 3px solid var(--high); }
+.node.sum { background: var(--ink); border: 2px solid var(--ink); }
+.node.sum p { color: var(--paper); }
+.node.sum .nt { color: var(--paper); }
+.arrow { width: 56px; height: 28px; background: var(--muted); }
+
+/* reveal */
+.fragment { opacity: 0; transition: opacity 300ms ease; }
+.fragment.visible { opacity: 1; }
+
+/* arrival motion */
+.rise { animation: rise 600ms cubic-bezier(.2,.7,.2,1) both; animation-delay: calc(var(--i, 0) * 120ms); }
+@keyframes rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+
+/* image galleries */
+.gallery { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 48px; }
+.gallery3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 48px; }
+.fig { display: flex; flex-direction: column; gap: 12px; }
+.fig img { border-radius: 12px; }
+.figcap { font-size: 24px; line-height: 1.35; color: var(--muted); }
+.figcap b { color: var(--ink); }
+section.dark .figcap { color: var(--dark-body); }
+section.dark .figcap b { color: var(--paper); }
+.pair { display: flex; flex-direction: column; gap: 12px; }
+.pairlabel { font-size: 26px; font-weight: 700; color: var(--ink); }
+
+/* hybrid reveal: big near view; on its click the near image itself shrinks (transform only),
+   then the far view (pre-blurred image) fades in on the same spot. Every moving part is its own fragment. */
+.hy { --size: 500px; --s: .4; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.hy-box { position: relative; width: var(--size); height: var(--size); }
+.hy-box img.near { display: block; width: var(--size); height: var(--size); object-fit: cover; border-radius: 12px;
+  transition: transform 1200ms cubic-bezier(.4,0,.2,1); }
+.hy-box img.near.fragment { opacity: 1; transform: none; }
+.hy-box img.near.fragment.visible { opacity: 1; transform: scale(var(--s)); }
+.hy-box img.far { position: absolute; left: calc(var(--size) * (1 - var(--s)) / 2); top: calc(var(--size) * (1 - var(--s)) / 2);
+  width: calc(var(--size) * var(--s)); height: calc(var(--size) * var(--s)); object-fit: cover; border-radius: 6px; }
+.hy-box img.far.fragment { opacity: 0; transition: opacity 600ms ease 900ms; }
+.hy-box img.far.fragment.visible { opacity: 1; }
+.hy-cap { position: relative; width: 100%; }
+.hy-cap p { font-size: 24px; line-height: 1.35; text-align: center; color: inherit; }
+.hy-cap p.far { position: absolute; left: 0; top: 0; width: 100%; background: var(--paper); }
+section.dark .hy-cap p.far { background: var(--ink); }
+.hy-cap p.far.fragment { opacity: 0; transition: opacity 400ms ease 900ms; }
+.hy-cap p.far.fragment.visible { opacity: 1; }
+.dcard { background: #1C2438; border-color: #2E3A57; padding: 22px 32px; gap: 8px; }

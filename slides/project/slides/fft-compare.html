@@ -1,0 +1,15 @@
+<section id="fft-compare">
+<div class="head">
+<p class="eyebrow">我們的發現 · 實際生成比較（同一個 seed）</p>
+<h2>拿掉串擾之後：差別比預期小</h2>
+</div>
+<div class="gallery">
+<div class="fig"><img src="/_blob/91ea0413009c73b9fa26225a0bbeb575" alt="Gaussian 分解生成的 hybrid，近看是盆栽" style="width:380px;height:380px;object-fit:cover;"><p class="figcap"><b>Gaussian（論文）</b>　近看</p></div>
+<div class="fig"><img src="/_blob/40646f7cfeba601352084d94b1316b48" alt="Gaussian 分解生成的 hybrid 模糊後，看得出老虎" style="width:380px;height:380px;object-fit:cover;"><p class="figcap"><b>Gaussian（論文）</b>　遠看</p></div>
+<div class="fig"><img src="/_blob/0610c7e02075da66346179379f6b26ef" alt="理想 FFT 遮罩生成的 hybrid，近看是盆栽" style="width:380px;height:380px;object-fit:cover;"><p class="figcap"><b>理想 FFT 遮罩（我們）</b>　近看</p></div>
+<div class="fig"><img src="/_blob/9b7bca097cc7fe1aeb9dcc2d8550a22a" alt="理想 FFT 遮罩生成的 hybrid 模糊後，看得出老虎" style="width:380px;height:380px;object-fit:cover;"><p class="figcap"><b>理想 FFT 遮罩（我們）</b>　遠看</p></div>
+</div>
+<p class="statement" style="font-size:32px;">構圖幾乎一樣 → 串擾不是品質瓶頸；FFT 版低頻略強，但遮罩邊緣會產生 ringing。</p>
+<p class="pg"></p>
+<aside>同一個 seed、同一組 prompt，只換分解。結果的構圖幾乎相同，代表論文用 Gaussian 帶來的串擾實務上影響不大，這也解釋了為什麼論文沒有注意到這點。理想遮罩的低頻 prompt 稍微強一點，但頻率空間的硬邊會造成 ringing。這組是在 Stable Diffusion 加我們的 VAE 技巧上跑的。</aside>
+</section>

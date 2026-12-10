@@ -1,0 +1,6 @@
+{
+ "hook_tiger_plants": "outputs/sd_vae_tiger_plants_cfg7.5/seed0.png",
+ "crosstalk": "outputs/figs/crosstalk.png",
+ "nycu_denoise": "outputs/sd_text_nycu_green_forest/seed2_denoise.gif",
+ "ref_nycu": "data/text_nycu_green.png"
+}

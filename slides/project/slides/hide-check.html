@@ -1,0 +1,35 @@
+<section id="hide-check">
+<div class="head">
+<p class="eyebrow">回頭檢查試跑結果 · 右圖都是縮小再放大，模擬「站遠看」</p>
+<h2>遠看都對，但大部分其實沒有「藏」好</h2>
+</div>
+<div style="display:grid;grid-template-columns:repeat(3,496px);gap:64px;align-items:start;">
+<div class="stack" style="gap:14px;">
+<p class="pairlabel">① 近景贏：老虎只剩顏色</p>
+<div style="display:grid;grid-template-columns:240px 240px;gap:16px;">
+<div class="fig"><img src="/_blob/e7ff8e9d0494a767117e19fdb6d49fde" alt="近看：橘色房間裡的盆栽" style="width:240px;height:240px;object-fit:cover;"><p class="figcap"><b>近看</b>　盆栽</p></div>
+<div class="fig"><img src="/_blob/652856c7a81bd4e082546838067a8879" alt="遠看：老虎臉" style="width:240px;height:240px;object-fit:cover;"><p class="figcap"><b>遠看</b>　老虎</p></div>
+</div>
+<p style="font-size:24px;">老虎藏在牆的顏色裡，不在盆栽的形狀裡。</p>
+</div>
+<div class="stack" style="gap:14px;">
+<p class="pairlabel">② 遠景贏：σ = 1，近看也藏不住</p>
+<div style="display:grid;grid-template-columns:240px 240px;gap:16px;">
+<div class="fig"><img src="/_blob/2289114e1685c47fda374cd150003142" alt="σ=1 近看：整張就是老虎臉，只混了幾個金屬碗和一點盆栽" style="width:240px;height:240px;object-fit:cover;"><p class="figcap"><b>近看</b>　還是老虎臉</p></div>
+<div class="fig"><img src="/_blob/8c66dca867d0420a60ac776784f615c9" alt="σ=1 遠看：老虎臉" style="width:240px;height:240px;object-fit:cover;"><p class="figcap"><b>遠看</b>　老虎</p></div>
+</div>
+<p style="font-size:24px;">低頻範圍太大，老虎的眼睛、鼻子近看就看得到，直接破梗。</p>
+</div>
+<div class="stack" style="gap:14px;">
+<p class="pairlabel">③ 藏好了：形狀本身就是他</p>
+<div style="display:grid;grid-template-columns:240px 240px;gap:16px;">
+<div class="fig"><img src="/_blob/5958619b363061025249423f9e2b3bac" alt="近看：夕照下的雪山" style="width:240px;height:240px;object-fit:cover;"><p class="figcap"><b>近看</b>　雪山</p></div>
+<div class="fig"><img src="/_blob/75c7292758db4553c11cc3d39ecfa0b4" alt="遠看：Rick Astley 的半身像" style="width:240px;height:240px;object-fit:cover;"><p class="figcap"><b>遠看</b>　Rick</p></div>
+</div>
+<p style="font-size:24px;">山頂、岩壁、雪溝的位置就是頭髮、西裝、襯衫。</p>
+</div>
+</div>
+<p class="statement" style="font-size:28px;">兩個文字 prompt 在互相拉扯：σ = 2 的低頻只剩約 8×8 的色塊，沒有東西逼這些色塊排成一張臉；近看時人眼看的是邊緣，而邊緣全由近景 prompt 決定。</p>
+<p class="pg"></p>
+<aside>但仔細看，遠看都對，大部分卻沒有真正藏好。第一種是近景贏：老虎只活在牆的顏色裡。第二種是遠景贏：σ 調到 1，老虎的眼睛鼻子近看就看得到，直接破梗。原因是兩個文字 prompt 在拉扯，低頻只剩約 8×8 的色塊，約束太弱。唯一藏好的是右邊這張，也就是我們的題目。</aside>
+</section>

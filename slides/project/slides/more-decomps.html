@@ -1,0 +1,26 @@
+<section id="more-decomps">
+<div class="head">
+<p class="eyebrow">其他分解 · 同一個 sampler，只換 Decomposition 物件</p>
+<h2>三層 hybrid 與 motion hybrid</h2>
+</div>
+<div style="display:grid;grid-template-columns:3fr 2fr;gap:72px;">
+<div class="stack" style="gap:20px;">
+<p class="pairlabel">Triple：近看 / 中距離 / 遠看</p>
+<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:24px;">
+<div class="fig"><img src="/_blob/d3b82e2bd4b7c2d7ce909cbde30c1f43" alt="三層 hybrid 近看：前景有盆栽，背後隱約是獅子臉" style="width:290px;height:290px;object-fit:cover;"><p class="figcap"><b>近看</b>　盆栽 ✓</p></div>
+<div class="fig"><img src="/_blob/e002f347f2733bf9763ea075ecb43fe9" alt="三層 hybrid 中距離模糊：看到的是獅子，沒有瀑布" style="width:290px;height:290px;object-fit:cover;"><p class="figcap"><b>中距離</b>　瀑布 ✗</p></div>
+<div class="fig"><img src="/_blob/28098f76d78a5b5649ab783fdafd52b4" alt="三層 hybrid 遠看：清楚的獅子臉" style="width:290px;height:290px;object-fit:cover;"><p class="figcap"><b>遠看</b>　獅子 ✓</p></div>
+</div>
+</div>
+<div class="stack" style="gap:20px;">
+<p class="pairlabel">Motion：靜止 / 斜向動態模糊</p>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;">
+<div class="fig"><img src="/_blob/b677e624f0cabf3e147f74679d10719b" alt="motion hybrid 靜止時：一個金屬茶壺，背景是暗紅色" style="width:290px;height:290px;object-fit:cover;"><p class="figcap"><b>靜止</b>　茶壺 ✓</p></div>
+<div class="fig"><img src="/_blob/c927481b7b426c45741de9a1be91d383" alt="motion hybrid 加上斜向動態模糊後：浮現一個紅棕色的馬頭" style="width:290px;height:290px;object-fit:cover;"><p class="figcap"><b>模糊後</b>　馬頭 ✓</p></div>
+</div>
+</div>
+</div>
+<p class="statement" style="font-size:30px;">中頻最難：我們的中頻帶只有 σ = 8 → 12.8 px，兩側的 prompt 都比它強。</p>
+<p class="pg"></p>
+<aside>同一份 sampler，換成三層 Laplacian 和動態模糊分解。Motion hybrid 成功：靜止是茶壺，套上 57 像素的斜向模糊核後浮現馬頭，仔細看靜止的圖背景其實已經有馬的輪廓。三層 hybrid 只成功一半：近看盆栽、遠看獅子都有，但中間的瀑布沒出現。我們的推測是中頻帶太窄，σ 從 8 到 12.8 像素而已，能放的資訊太少，被兩邊蓋掉。四個 seed 裡最好的一張就是這張。</aside>
+</section>

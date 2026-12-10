@@ -1,0 +1,27 @@
+<section id="why-linear" class="alt">
+<div class="head">
+<p class="eyebrow">為什麼可以 · SEC. 3.3</p>
+<h2>update 是線性的，所以分量各走各的</h2>
+</div>
+<div class="cols">
+<div class="stack" style="gap:28px;">
+<p>DDIM（σ = 0）的 update 是 xₜ 和 ε 的線性組合：</p>
+<p class="math">xₜ₋₁ = ωₜ·xₜ + γₜ·ε</p>
+<p>如果分解 fᵢ 是線性的，套上去：</p>
+<p class="math">fᵢ(xₜ₋₁) = ωₜ·fᵢ(xₜ) + γₜ·fᵢ(ε̃)</p>
+<p>論文的解讀：第 i 個分量只被「它自己那份」噪聲更新 → 只受 prompt yᵢ 控制。</p>
+</div>
+<div class="stack">
+<div class="card inkb">
+<h3>DDPM 還會加噪聲？</h3>
+<p>把 update 看成 update′(xₜ, ε) + σₜ·z：線性部分照樣分析，噪聲另外加（App. H）。</p>
+</div>
+<div class="card highb">
+<h3>先埋個伏筆</h3>
+<p>上式要變成「只受 εᵢ 影響」，還需要 fᵢ(ε̃) = fᵢ(εᵢ)。這一步其實不一定成立 —— 我們的單元測試抓到了，後面講。</p>
+</div>
+</div>
+</div>
+<p class="pg"></p>
+<aside>為什麼可以？DDIM 的 update 是 x_t 和 ε 的線性組合，只要分解也是線性的，低頻分量就只被低頻那份噪聲更新，也就只受老虎控制。右下角是伏筆：我們的單元測試發現高斯模糊不是投影，這一步其實只是近似。</aside>
+</section>
